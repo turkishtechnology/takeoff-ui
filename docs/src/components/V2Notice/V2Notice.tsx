@@ -3,7 +3,7 @@ import { TkButton } from '@takeoff-ui/react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './v2-notice.module.css';
 
-export const TAKEOFF_V2_DOCS_URL = 'https://takeoff-v2.app.turkishtechlab.com/';
+export const TAKEOFF_V2_DOCS_URL = 'https://v2.takeoffui.com/';
 
 export function openV2(url: string): void {
   window.open(url, '_blank', 'noopener,noreferrer');

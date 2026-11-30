@@ -82,7 +82,7 @@ const config: Config = {
     announcementBar: {
       id: 'takeoff-v2-release',
       content:
-        'Takeoff UI v2 is here — headless, accessible, React-only. New projects should start with <a target="_blank" rel="noopener noreferrer" href="https://takeoff-v2.app.turkishtechlab.com/">Takeoff UI v2</a>. v1 stays supported for existing projects.',
+        'Takeoff UI v2 is here — headless, accessible, React-only. New projects should start with <a target="_blank" rel="noopener noreferrer" href="https://v2.takeoffui.com/">Takeoff UI v2</a>. v1 stays supported for existing projects.',
       backgroundColor: 'var(--primary-600)',
       textColor: 'var(--static-white)',
       isCloseable: true,
@@ -112,7 +112,7 @@ const config: Config = {
           position: 'right',
         },
         {
-          href: 'https://takeoff-v2.app.turkishtechlab.com/',
+          href: 'https://v2.takeoffui.com/',
           label: 'Takeoff UI v2',
           position: 'right',
         },
