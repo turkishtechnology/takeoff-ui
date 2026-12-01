@@ -1,4 +1,4 @@
-import { calculateColumnStartWidth, calculateNewColumnWidth, handleInputKeydown, filterAndSort } from '../helpers';
+import { calculateColumnStartWidth, calculateNewColumnWidth, handleInputKeydown, filterAndSort, matchesFilterOption } from '../helpers';
 import { ITableColumn, ITableFilter, ITableSort } from '../types';
 
 describe('tk-table helpers', () => {
@@ -401,6 +401,21 @@ describe('tk-table helpers', () => {
 
         expect(result.map(row => row.id)).toEqual([1, 2, 3]);
       });
+    });
+  });
+
+  describe('matchesFilterOption', () => {
+    it('matches the label (or value) case-insensitively by default', () => {
+      expect(matchesFilterOption({ field: 'a', header: 'A' }, { value: 'x', label: 'Passive' }, 'SSI')).toBe(true);
+      expect(matchesFilterOption({ field: 'a', header: 'A' }, { value: 'active' }, 'zz')).toBe(false);
+    });
+
+    it('lets a column plug in a Turkish-aware match', () => {
+      const fold = (text: string) => text.toLocaleLowerCase('tr').replace(/ı/g, 'i');
+      const column: ITableColumn = { field: 'a', header: 'A', filterElements: { optionsSearchInput: { filter: (option, text) => fold(option.label).includes(fold(text)) } } };
+
+      expect(matchesFilterOption(column, { value: '1', label: 'ISPARTA' }, 'ıspar')).toBe(true);
+      expect(matchesFilterOption(column, { value: '2', label: 'İzmir' }, 'izm')).toBe(true);
     });
   });
 });
