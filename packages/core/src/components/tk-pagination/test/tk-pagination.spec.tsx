@@ -329,6 +329,15 @@ describe('tk-pagination rows per page', () => {
     expect(select.options).toEqual([5, 10, 20, 50]);
   });
 
+  it('sizes the select by the longest option', async () => {
+    const page = await newSpecPage({
+      components: [TkPagination],
+      template: () => <tk-pagination totalItems={5000} rowsPerPageOptions={[10, 100, 1000]}></tk-pagination>,
+    });
+
+    expect(query<HTMLTkSelectElement>(page, 'tk-select').style.getPropertyValue('--tk-pagination-option-digits')).toBe('4');
+  });
+
   it('applies a new page size and emits tk-rows-per-page-change', async () => {
     const page = await createPagination('total-items="50"');
     const rows = listen<number>(page, 'tk-rows-per-page-change');
