@@ -136,6 +136,10 @@ export class TkPagination implements ComponentInterface {
     return Math.max(1, totalPages).toString().length;
   }
 
+  private getOptionDigitCount(): number {
+    return Math.max(1, ...(this.rowsPerPageOptions ?? []).map(option => String(option).length));
+  }
+
   private getPageNumbers(): (number | string)[] {
     const totalPages = this.getTotalPages();
     const currentPage = this.internalCurrentPage;
@@ -379,7 +383,8 @@ export class TkPagination implements ComponentInterface {
   private renderSelect(): HTMLTkSelectElement {
     return (
       <tk-select
-        style={{ width: '75px' }}
+        class="tk-pagination-rows-select"
+        style={{ '--tk-pagination-option-digits': `${this.getOptionDigitCount()}` }}
         value={this.rowsPerPage}
         options={this.rowsPerPageOptions}
         onTk-change={e => {

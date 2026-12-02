@@ -1,5 +1,5 @@
 import { getNestedValue } from '../../utils/object-utils';
-import { ITableColumn, ITableFilter, ITableSort } from './types';
+import { IFilterOption, ITableColumn, ITableFilter, ITableSort } from './types';
 import { parse, isValid, isWithinInterval } from 'date-fns';
 
 /** Props the filter panel gives its tk-datepicker; a column's `filterElements.optionsSearchDatepicker` overrides them. */
@@ -19,6 +19,13 @@ export const DEFAULT_FILTER_DATEPICKER_PROPS = {
 };
 
 export const getFilterDatepickerProps = (column?: ITableColumn) => ({ ...DEFAULT_FILTER_DATEPICKER_PROPS, ...column?.filterElements?.optionsSearchDatepicker });
+
+/** Whether a checkbox/radio filter option matches the options search text; a column's `filterElements.optionsSearchInput.filter` overrides the default case-insensitive label match. */
+export const matchesFilterOption = (column: ITableColumn, option: IFilterOption, searchText: string): boolean => {
+  const customFilter = column?.filterElements?.optionsSearchInput?.filter;
+  if (customFilter) return customFilter(option, searchText);
+  return (option.label || option.value).toLowerCase().includes(searchText.toLowerCase());
+};
 
 /** The pattern the filter panel's tk-datepicker emits its value in, so row values are parsed the same way. */
 export const getFilterDateFormat = (column?: ITableColumn): string => {
