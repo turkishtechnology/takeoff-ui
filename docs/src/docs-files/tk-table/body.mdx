@@ -7,6 +7,7 @@ import Selection from './Examples/Selection';
 import PreserveSelection from './Examples/PreserveSelection';
 import FilterAndSort from './Examples/FilterAndSort';
 import Pagination from './Examples/Pagination';
+import PaginationMode from './Examples/PaginationMode';
 import Localization from './Examples/Localization';
 import ServerSide from './Examples/ServerSide';
 import ServerSideMultiSort from './Examples/ServerSideMultiSort';
@@ -129,6 +130,14 @@ programmatically using the `clearFilters` and `clearSorting` methods.
 Client side pagination
 
 <Pagination />
+
+## Pagination Mode
+
+Set `paginationMode` to show the built-in pagination in the same `compact` or
+`compact-expanded` mode as `tk-pagination`'s `mode` prop. When it is set, it is
+used instead of `paginationType`.
+
+<PaginationMode />
 
 ## Localization
 
