@@ -705,6 +705,18 @@ describe('tk-table pagination', () => {
     expect(page.root.shadowRoot.querySelector('tk-pagination')).toBeTruthy();
   });
 
+  it('passes paginationMode to the internal tk-pagination as mode', async () => {
+    const page = await createPage({ paginationMethod: 'client', rowsPerPage: 2 });
+    const pagination = page.root.shadowRoot.querySelector('tk-pagination');
+
+    expect(pagination.getAttribute('mode')).toBeNull();
+
+    page.root.paginationMode = 'compact';
+    await page.waitForChanges();
+
+    expect(pagination.getAttribute('mode')).toBe('compact');
+  });
+
   it('moves to the requested page and emits tk-request on tk-page-change', async () => {
     const page = await createPage({ paginationMethod: 'client', rowsPerPage: 2 });
     const instance = getInstance(page);

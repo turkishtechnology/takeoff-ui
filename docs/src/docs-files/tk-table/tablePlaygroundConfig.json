@@ -78,6 +78,17 @@
       ]
     },
     {
+      "key": "paginationMode",
+      "label": "Pagination Mode",
+      "type": "select",
+      "defaultValue": "",
+      "options": [
+        { "label": "None", "value": "" },
+        { "label": "Compact", "value": "compact" },
+        { "label": "Compact Expanded", "value": "compact-expanded" }
+      ]
+    },
+    {
       "key": "rowsPerPage",
       "label": "Rows Per Page",
       "type": "text",

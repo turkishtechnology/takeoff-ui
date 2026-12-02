@@ -238,6 +238,12 @@ export class TkTable implements ComponentInterface {
   @Prop() paginationType: 'outlined' | 'text' | 'grouped' = 'outlined';
 
   /**
+   * The mode of the pagination. Passed to the internal tk-pagination's `mode`;
+   * when set, it is used instead of `paginationType`.
+   */
+  @Prop() paginationMode: 'compact' | 'compact-expanded';
+
+  /**
    * Whether leaving the pagination page input applies the typed page number.
    * When false, the page only changes on Enter or on a click on the input's icon.
    * @defaultValue true
@@ -2764,6 +2770,7 @@ export class TkTable implements ComponentInterface {
       return (
         <tk-pagination
           type={this.paginationType}
+          mode={this.paginationMode}
           totalItems={this.totalItems}
           rowsPerPage={this.internalRowsPerPage}
           rowsPerPageOptions={this.rowsPerPageOptions}
