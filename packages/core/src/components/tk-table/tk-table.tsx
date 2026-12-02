@@ -1,7 +1,7 @@
 import { Component, ComponentInterface, h, Host, Element, Prop, State, Watch, Event, EventEmitter, Listen, Fragment, Method } from '@stencil/core';
 import classNames from 'classnames';
 import { ITableColumn, ITableFilter, ITableCellEdit, ITableRequest, ITableExportOptions, ITableSort, ITableGroup, IFilterOption, ITableColumnResize } from './types';
-import { filterAndSort, getFilterDatepickerProps, handleInputKeydown, calculateColumnStartWidth, calculateNewColumnWidth } from './helpers';
+import { filterAndSort, getFilterDatepickerProps, matchesFilterOption, handleInputKeydown, calculateColumnStartWidth, calculateNewColumnWidth } from './helpers';
 import { cloneDeep, isEqual, some } from 'lodash-es';
 import { getIconElementProps } from '../../utils/icon-utils';
 import { getDataTestId } from '../../utils/test-id-utils';
@@ -1317,15 +1317,12 @@ export class TkTable implements ComponentInterface {
         optionsSearchInput.dataTestid = getDataTestId(this.dataTestid, 'filter-options-search-input', field);
 
         optionsSearchInput.addEventListener('tk-change', (e: any) => {
-          const searchText = e.detail.toLowerCase();
           const checkboxWrappers = filterContainer.querySelectorAll('.tk-table-filter-checkbox-item');
-          checkboxWrappers.forEach((wrapper: HTMLElement) => {
-            const checkbox = wrapper.querySelector('tk-checkbox:not(.select-all)') as HTMLTkCheckboxElement;
-            if (checkbox) {
-              const label = checkbox.label.toLowerCase();
-              wrapper.style.display = label.includes(searchText) ? 'block' : 'none';
-            }
-          });
+          Array.from(checkboxWrappers)
+            .filter(wrapper => wrapper.querySelector('tk-checkbox:not(.select-all)'))
+            .forEach((wrapper: HTMLElement, index) => {
+              wrapper.style.display = matchesFilterOption(column, column.filterOptions[index] as IFilterOption, e.detail) ? 'block' : 'none';
+            });
           const visibleCheckboxes = Array.from(checkboxWrappers).filter(wrapper => {
             const checkbox = wrapper.querySelector('tk-checkbox:not(.select-all)');
             return checkbox && (wrapper as HTMLElement).style.display !== 'none';
@@ -1428,12 +1425,9 @@ export class TkTable implements ComponentInterface {
         optionsSearchInput.dataTestid = getDataTestId(this.dataTestid, 'filter-options-search-input', field);
 
         optionsSearchInput.addEventListener('tk-change', (e: any) => {
-          const searchText = e.detail.toLowerCase();
           const radioWrappers = filterContainer.querySelectorAll('.tk-table-filter-radio-item');
-          radioWrappers.forEach((wrapper: HTMLElement) => {
-            const radio = wrapper.querySelector('tk-radio');
-            const label = radio.label.toLowerCase();
-            wrapper.style.display = label.includes(searchText) ? 'block' : 'none';
+          radioWrappers.forEach((wrapper: HTMLElement, index) => {
+            wrapper.style.display = matchesFilterOption(column, column.filterOptions[index] as IFilterOption, e.detail) ? 'block' : 'none';
           });
         });
         filterContainer.appendChild(optionsSearchInput);

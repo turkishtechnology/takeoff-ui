@@ -75,7 +75,13 @@ export interface ITableColumn {
     searchButton?: { label?: string };
     cancelButton?: { label?: string };
     selectAllCheckbox?: { hide?: boolean; label?: string };
-    optionsSearchInput?: { show?: boolean; placeholder?: string; emptyMessage?: string };
+    optionsSearchInput?: {
+      show?: boolean;
+      placeholder?: string;
+      emptyMessage?: string;
+      /** Custom match for the checkbox/radio options search, e.g. locale-aware comparison. Defaults to a case-insensitive label match. */
+      filter?: (option: IFilterOption, searchText: string) => boolean;
+    };
     optionsSearchDatepicker?: {
       label?: string;
       placeholder?: string;

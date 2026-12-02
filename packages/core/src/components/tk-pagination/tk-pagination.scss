@@ -30,6 +30,12 @@ tk-pagination {
     width: calc(48px + var(--tk-pagination-digits, 1) * 1ch);
   }
 
+  .tk-pagination-rows-select {
+    flex: none;
+    min-width: 75px;
+    width: calc(75px + (var(--tk-pagination-option-digits, 3) - 3) * 1ch);
+  }
+
   .tk-pagination-tag {
     display: flex;
     flex-direction: column;

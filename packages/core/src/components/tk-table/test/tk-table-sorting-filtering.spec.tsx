@@ -386,6 +386,17 @@ describe('tk-table checkbox filter branches', () => {
     expect(searchInput.hint).toBe('No results found');
   });
 
+  it('uses the column optionsSearchInput.filter to match options', async () => {
+    const filter = jest.fn((option, text) => option.value === 'passive' && text === 'x');
+    const page = await createPage({ columns: columnsWith({ optionsSearchInput: { show: true, filter } }) });
+
+    const panel = await openFilterPanel(page, 'status');
+    panel.querySelector('tk-input').dispatchEvent(new CustomEvent('tk-change', { detail: 'x' }));
+
+    expect(filter).toHaveBeenCalledWith({ value: 'active' }, 'x');
+    expect(optionCheckboxes(panel).map(cb => cb.parentElement.style.display)).toEqual(['none', 'block']);
+  });
+
   it('can hide the select-all checkbox', async () => {
     const page = await createPage({ columns: columnsWith({ selectAllCheckbox: { hide: true } }), paginationMethod: 'client', rowsPerPage: 10 });
     const instance = getInstance(page);
@@ -500,6 +511,15 @@ describe('tk-table radio filter branches', () => {
     expect((panel.querySelector('tk-input') as any).placeholder).toBe('Search');
     expect(radios(panel).map(radio => radio.label)).toEqual(['active', 'Passive']);
     expect(radios(panel).map(radio => radio.name)).toEqual(['radio-filter-status', 'radio-filter-status']);
+  });
+
+  it('uses the column optionsSearchInput.filter to match radio options', async () => {
+    const page = await createPage({ columns: columnsWith({ optionsSearchInput: { filter: option => option.value === 'active' } }) });
+
+    const panel = await openFilterPanel(page, 'status');
+    panel.querySelector('tk-input').dispatchEvent(new CustomEvent('tk-change', { detail: 'q' }));
+
+    expect(radios(panel).map(radio => radio.parentElement.style.display)).toEqual(['block', 'none']);
   });
 
   it('renders no search input when the column does not ask for one', async () => {
