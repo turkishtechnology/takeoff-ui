@@ -1,5 +1,14 @@
 # @takeoff-ui/angular
 
+## 1.2.0
+
+### Patch Changes
+
+- Updated dependencies [62516ff]
+- Updated dependencies [235f32b]
+- Updated dependencies [48c5530]
+  - @takeoff-ui/core@1.2.0
+
 ## 1.1.2
 
 ### Patch Changes

@@ -1,5 +1,23 @@
 # @takeoff-ui/core
 
+## 1.2.0
+
+### Minor Changes
+
+- 235f32b: feat(tk-table): Add `filterElements.optionsSearchInput.filter` to
+  `ITableColumn` for custom matching in the checkbox and radio options search,
+  e.g. a Turkish-aware comparison of `ı`, `I`, `İ` and `i`. Without it the
+  search keeps the case-insensitive label match.
+- 48c5530: feat(tk-table): Add a `paginationMode` prop that passes `compact` or
+  `compact-expanded` to the built-in pagination's `mode`, so tables can use the
+  compact pagination.
+
+### Patch Changes
+
+- 62516ff: fix(tk-pagination): The rows-per-page select grows with its longest
+  option, so four-digit sizes such as `1000` are no longer clipped. Options up
+  to three digits keep the previous 75px width.
+
 ## 1.1.2
 
 ### Patch Changes

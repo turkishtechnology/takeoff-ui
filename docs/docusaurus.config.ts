@@ -108,7 +108,7 @@ const config: Config = {
         },
         {
           to: 'https://github.com/turkishtechnology/takeoff-ui/releases',
-          label: 'v1.1.2',
+          label: 'v1.2.0',
           position: 'right',
         },
         {
