@@ -70,6 +70,7 @@
     "@types/jest": "^29.5.14",
     "@types/lodash-es": "^4.17.12",
     "@types/node": "^16.18.11",
+    "exceljs": "^4.4.0",
     "jest": "^29.7.0",
     "jest-cli": "^29.7.0",
     "puppeteer": "^25.19.0"
@@ -91,7 +92,6 @@
     "cleave.js": "^1.6.0",
     "d3-org-chart": "^3.1.1",
     "date-fns": "^4.4.0",
-    "exceljs": "^4.4.0",
     "filesize": "^11.0.35",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
