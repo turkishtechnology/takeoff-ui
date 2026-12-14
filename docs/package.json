@@ -27,7 +27,7 @@
     "@takeoff-ui/core": "workspace:*",
     "@takeoff-ui/react": "workspace:*",
     "@takeoff-ui/tailwind": "workspace:*",
-    "@tiptap/extension-highlight": "^3.35.1",
+    "@tiptap/extension-highlight": "^3.35.2",
     "clsx": "^2.0.0",
     "dotenv": "^18.0.10",
     "dotenv-cli": "^11.1.0",

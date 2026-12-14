@@ -73,12 +73,12 @@
     "eslint-plugin-react": "^7.37.4",
     "husky": "^9.0.11",
     "jiti": "^2.7.0",
-    "lint-staged": "^17.6.3",
-    "prettier": "^3.10.1",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
     "rimraf": "^6.1.4",
-    "turbo": "^2.11.13",
+    "turbo": "^2.11.14",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.75.0"
   },
   "packageManager": "pnpm@10.8.1",
   "devEngines": {
