@@ -1988,6 +1988,28 @@ describe('tk-table interactions', () => {
     expect(texts()).toEqual(['1', '', 'custom 1', 'Active', '']);
   });
 
+  it('replaces the cell when a column becomes editable or an expander at runtime', async () => {
+    const data = [{ id: 1, name: 'Ada' }];
+    const page = await createPage({ columns: [{ field: 'name', header: 'Name' }], data });
+    const cell = () => page.root.shadowRoot.querySelector('tbody tr td');
+    expect(cell().textContent.trim()).toBe('Ada');
+
+    page.root.columns = [{ field: 'name', header: 'Name', editable: true }];
+    await page.waitForChanges();
+    expect(cell().querySelector('input')).not.toBeNull();
+    expect(cell().textContent.trim()).toBe('');
+
+    page.root.columns = [{ field: 'name', header: 'Name' }];
+    await page.waitForChanges();
+    expect(cell().querySelector('input')).toBeNull();
+    expect(cell().textContent.trim()).toBe('Ada');
+
+    page.root.columns = [{ field: 'name', header: '', expander: true }];
+    await page.waitForChanges();
+    expect(cell().querySelector('tk-button')).not.toBeNull();
+    expect(cell().textContent.trim()).toBe('');
+  });
+
   it('adds a filler column only when every column has a width', async () => {
     const withWidths: ITableColumn[] = [
       { field: 'name', header: 'Name', width: '100px' },

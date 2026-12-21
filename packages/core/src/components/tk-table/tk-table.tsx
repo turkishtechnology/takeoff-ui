@@ -2242,7 +2242,7 @@ export class TkTable implements ComponentInterface {
           data-testid={getDataTestId(this.dataTestid, 'body-row', rowKey)}
         >
           {selectionTd}
-          {/* cell content is set through refs, so cells are keyed by field to keep a removed column from leaking its content into the next td */}
+          {/* cell content is set through refs, so a reused td would keep stale content: key by field, and by kind for cells with vdom children */}
           {this.columns.map(col => {
             let tdExpanderButtonRef!: HTMLTkButtonElement;
             let styleCellObject;
@@ -2260,7 +2260,7 @@ export class TkTable implements ComponentInterface {
             if (col.expander) {
               return (
                 <td
-                  key={col.field}
+                  key={`${col.field}:expander`}
                   class={classNames(this.getStickyColumnClasses(col, isFirstLeft, isLastRight))}
                   style={{ ...this.getStickyColumnStyle(col, index), ...styleRowObject, ...styleCellObject }}
                   data-testid={getDataTestId(this.dataTestid, 'body-cell-expander', rowKey, String(col.field))}
@@ -2328,7 +2328,7 @@ export class TkTable implements ComponentInterface {
               let editableInputRef: HTMLInputElement;
               return (
                 <td
-                  key={col.field}
+                  key={`${col.field}:editable`}
                   class={classNames('non-text editable', this.getStickyColumnClasses(col, isFirstLeft, isLastRight))}
                   data-testid={getDataTestId(this.dataTestid, 'body-cell-editable', rowKey, String(col.field))}
                   style={{
