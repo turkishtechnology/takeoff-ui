@@ -85,3 +85,28 @@ describe('tk-table horizontal scroll position', () => {
     expect([...errors, ...(await windowErrors())].filter(message => /ResizeObserver/.test(message))).toEqual([]);
   });
 });
+
+describe('tk-table column removal', () => {
+  it('empties the filler cell when a column is removed at runtime', async () => {
+    const { page } = await setup({}, { cols: 3, rows: 2 });
+    const bodyTexts = () =>
+      page.evaluate(() =>
+        Array.from(document.querySelector('tk-table').shadowRoot.querySelectorAll('tbody tr')).map(tr => Array.from(tr.querySelectorAll('td')).map(td => td.textContent)),
+      );
+    expect(await bodyTexts()).toEqual([
+      ['r0c0', 'r0c1', 'r0c2', ''],
+      ['r1c0', 'r1c1', 'r1c2', ''],
+    ]);
+
+    await page.$eval('tk-table', el => {
+      const table = el as HTMLTkTableElement;
+      table.columns = table.columns.filter(col => col.field !== 'c0');
+    });
+    await page.waitForChanges();
+
+    expect(await bodyTexts()).toEqual([
+      ['r0c1', 'r0c2', ''],
+      ['r1c1', 'r1c2', ''],
+    ]);
+  });
+});
