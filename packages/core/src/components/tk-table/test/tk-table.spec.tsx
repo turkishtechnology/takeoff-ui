@@ -1955,6 +1955,61 @@ describe('tk-table interactions', () => {
     expect(onResize).toHaveBeenCalledTimes(1);
   });
 
+  it('leaves no stale cell content behind when a column is removed at runtime', async () => {
+    const custom = (row: Record<string, unknown>) => {
+      const el = document.createElement('span');
+      el.textContent = `custom ${row.id}`;
+      return el;
+    };
+    const columns: ITableColumn[] = [
+      { field: 'id', header: 'ID', width: '100px' },
+      { field: 'name', header: 'Name', width: '100px', editable: true },
+      { field: 'custom', header: 'Custom', width: '100px', html: custom },
+      { field: 'status', header: 'Status', width: '100px' },
+    ];
+    const data = [{ id: 1, name: 'Ada', status: 'Active' }];
+    const page = await newSpecPage({ components: [TkTable], template: () => <tk-table columns={columns} data={data} dataKey="id"></tk-table> });
+    const cells = () => Array.from(page.root.shadowRoot.querySelectorAll('tbody tr td'));
+    const texts = () => cells().map(td => td.textContent.trim());
+    expect(texts()).toEqual(['1', '', 'custom 1', 'Active', '']);
+
+    page.root.columns = columns.filter(col => col.field !== 'name');
+    await page.waitForChanges();
+    expect(texts()).toEqual(['1', 'custom 1', 'Active', '']);
+    expect(page.root.shadowRoot.querySelector('tbody input')).toBeNull();
+    expect(cells()[3].classList.contains('tk-table-filler')).toBe(true);
+
+    page.root.columns = columns.filter(col => col.field === 'id' || col.field === 'custom');
+    await page.waitForChanges();
+    expect(texts()).toEqual(['1', 'custom 1', '']);
+
+    page.root.columns = columns;
+    await page.waitForChanges();
+    expect(texts()).toEqual(['1', '', 'custom 1', 'Active', '']);
+  });
+
+  it('replaces the cell when a column becomes editable or an expander at runtime', async () => {
+    const data = [{ id: 1, name: 'Ada' }];
+    const page = await createPage({ columns: [{ field: 'name', header: 'Name' }], data });
+    const cell = () => page.root.shadowRoot.querySelector('tbody tr td');
+    expect(cell().textContent.trim()).toBe('Ada');
+
+    page.root.columns = [{ field: 'name', header: 'Name', editable: true }];
+    await page.waitForChanges();
+    expect(cell().querySelector('input')).not.toBeNull();
+    expect(cell().textContent.trim()).toBe('');
+
+    page.root.columns = [{ field: 'name', header: 'Name' }];
+    await page.waitForChanges();
+    expect(cell().querySelector('input')).toBeNull();
+    expect(cell().textContent.trim()).toBe('Ada');
+
+    page.root.columns = [{ field: 'name', header: '', expander: true }];
+    await page.waitForChanges();
+    expect(cell().querySelector('tk-button')).not.toBeNull();
+    expect(cell().textContent.trim()).toBe('');
+  });
+
   it('adds a filler column only when every column has a width', async () => {
     const withWidths: ITableColumn[] = [
       { field: 'name', header: 'Name', width: '100px' },

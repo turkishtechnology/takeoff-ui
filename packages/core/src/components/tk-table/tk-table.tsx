@@ -2242,6 +2242,7 @@ export class TkTable implements ComponentInterface {
           data-testid={getDataTestId(this.dataTestid, 'body-row', rowKey)}
         >
           {selectionTd}
+          {/* cell content is set through refs, so a reused td would keep stale content: key by field, and by kind for cells with vdom children */}
           {this.columns.map(col => {
             let tdExpanderButtonRef!: HTMLTkButtonElement;
             let styleCellObject;
@@ -2259,6 +2260,7 @@ export class TkTable implements ComponentInterface {
             if (col.expander) {
               return (
                 <td
+                  key={`${col.field}:expander`}
                   class={classNames(this.getStickyColumnClasses(col, isFirstLeft, isLastRight))}
                   style={{ ...this.getStickyColumnStyle(col, index), ...styleRowObject, ...styleCellObject }}
                   data-testid={getDataTestId(this.dataTestid, 'body-cell-expander', rowKey, String(col.field))}
@@ -2292,6 +2294,7 @@ export class TkTable implements ComponentInterface {
               if (typeof effectiveElement == 'string') {
                 return (
                   <td
+                    key={col.field}
                     class={classNames('non-text', this.getStickyColumnClasses(col, isFirstLeft, isLastRight))}
                     innerHTML={effectiveElement}
                     data-testid={getDataTestId(this.dataTestid, 'body-cell-html', rowKey, String(col.field))}
@@ -2309,6 +2312,7 @@ export class TkTable implements ComponentInterface {
                 }
                 return (
                   <td
+                    key={col.field}
                     ref={el => el?.replaceChildren(effectiveElement)}
                     class={classNames('non-text', this.getStickyColumnClasses(col, isFirstLeft, isLastRight))}
                     data-testid={getDataTestId(this.dataTestid, 'body-cell-custom', rowKey, String(col.field))}
@@ -2324,6 +2328,7 @@ export class TkTable implements ComponentInterface {
               let editableInputRef: HTMLInputElement;
               return (
                 <td
+                  key={`${col.field}:editable`}
                   class={classNames('non-text editable', this.getStickyColumnClasses(col, isFirstLeft, isLastRight))}
                   data-testid={getDataTestId(this.dataTestid, 'body-cell-editable', rowKey, String(col.field))}
                   style={{
@@ -2345,6 +2350,7 @@ export class TkTable implements ComponentInterface {
             } else {
               return (
                 <td
+                  key={col.field}
                   class={classNames(this.getStickyColumnClasses(col, isFirstLeft, isLastRight))}
                   data-testid={getDataTestId(this.dataTestid, 'body-cell', rowKey, String(col.field))}
                   style={{
@@ -2358,7 +2364,13 @@ export class TkTable implements ComponentInterface {
             }
           })}
           {this.hasFillerColumn() && (
-            <td class="tk-table-filler" aria-hidden="true" style={styleRowObject} data-testid={getDataTestId(this.dataTestid, 'body-filler-cell', rowKey)}></td>
+            <td
+              key="tk-table-filler"
+              class="tk-table-filler"
+              aria-hidden="true"
+              style={styleRowObject}
+              data-testid={getDataTestId(this.dataTestid, 'body-filler-cell', rowKey)}
+            ></td>
           )}
         </tr>
         {this.expandedRows.length > 0 && this.expandedRows.findIndex(item => item[this.dataKey] == row[this.dataKey]) > -1 && (
