@@ -455,6 +455,37 @@ export class TkInput implements ComponentInterface {
   }
 
   /**
+   * Cleave fills a `blocks` mask from the start and cuts whatever no longer fits off the end,
+   * so typing into the middle of a full field would push its last characters out. Like a
+   * native `maxlength`, drop the overflow from the text just inserted (it ends at the caret).
+   */
+  private trimBlocksOverflow(input: HTMLInputElement): void {
+    const { blocks, delimiter, delimiters, numericOnly, numeral, phone, creditCard, time, date } = this.maskOptions;
+    const selection = this.getSelection(input);
+    // The specialised masks derive their own blocks and ignore the configured ones.
+    if (!blocks?.length || numeral || phone || creditCard || time || date || !selection) return;
+
+    // Cleave strips every delimiter character (a single space by default) and, with
+    // `numericOnly`, every non-digit before filling the blocks.
+    const delimiterChars = (delimiters?.length ? delimiters : [delimiter ?? ' ']).join('');
+    const fillsBlock = (char: string) => !delimiterChars.includes(char) && (!numericOnly || /\d/.test(char));
+
+    const value = input.value;
+    const capacity = blocks.reduce((total, block) => total + block, 0);
+    let overflow = [...value].filter(fillsBlock).length - capacity;
+    if (overflow <= 0) return;
+
+    const caret = selection[1];
+    let start = caret;
+    while (overflow > 0 && start > 0) {
+      start--;
+      if (fillsBlock(value[start])) overflow--;
+    }
+    input.value = value.slice(0, start) + value.slice(caret);
+    this.restoreCaret(input, start);
+  }
+
+  /**
    * Re-syncs Cleave (its own listener runs after this one, so it still holds the previous
    * keystroke) and returns the formatted value. `setRawValue` writes the delimiter-less value
    * into the field first, which parks the caret at the end, so restore the caret afterwards.
@@ -643,6 +674,7 @@ export class TkInput implements ComponentInterface {
           }
 
           if (this.cleaveInstance) {
+            this.trimBlocksOverflow(input);
             _value = this.resyncCleaveValue(input, this.cleaveInstance);
           }
         }

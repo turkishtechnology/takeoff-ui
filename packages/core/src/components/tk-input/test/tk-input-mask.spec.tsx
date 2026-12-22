@@ -196,6 +196,52 @@ describe('tk-input Cleave mask', () => {
     });
   });
 
+  describe('typing into a full blocks mask', () => {
+    const typeAt = (page: SpecPage, text: string, caretAfter: number) => {
+      const input = focusWithCaret(page, caretAfter);
+      fireInput(page, text);
+      return input;
+    };
+
+    it('rejects a character typed into the middle instead of pushing the last one out', async () => {
+      const page = await renderMasked({ blocks: [5], delimiter: '' }, 'abcde');
+      const change = listenChange(page);
+
+      const input = typeAt(page, 'abXcde', 3);
+
+      expect(input.value).toBe('abcde');
+      expect(input.selectionStart).toBe(2);
+      expect(change).not.toHaveBeenCalled();
+    });
+
+    it('does not count delimiters or filtered characters towards the mask length', async () => {
+      const page = await renderMasked(DATE_MASK, '12/34/5678');
+
+      const input = typeAt(page, '192/34/5678', 2);
+
+      expect(input.value).toBe('12/34/5678');
+      expect(input.selectionStart).toBe(1);
+    });
+
+    it('keeps as much of a pasted text as still fits', async () => {
+      const page = await renderMasked({ blocks: [5], delimiter: '' }, 'abc');
+
+      const input = typeAt(page, 'aXYZbc', 4);
+
+      expect(input.value).toBe('aXYbc');
+      expect(input.selectionStart).toBe(3);
+    });
+
+    it('still accepts a character while there is room', async () => {
+      const page = await renderMasked({ blocks: [5], delimiter: '' }, 'abcd');
+
+      const input = typeAt(page, 'abXcd', 3);
+
+      expect(input.value).toBe('abXcd');
+      expect(input.selectionStart).toBe(3);
+    });
+  });
+
   describe('deleting a delimiter', () => {
     const pressAt = (page: SpecPage, key: string, caret: number, selectionEnd = caret) => {
       const input = nativeInputOf(page);

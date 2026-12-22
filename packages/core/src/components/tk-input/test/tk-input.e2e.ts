@@ -73,6 +73,15 @@ describe('tk-input', () => {
       expect(await readInput(page)).toEqual({ value: '2026-', caret: 5 });
     });
 
+    it('rejects a character typed into the middle of a full blocks mask', async () => {
+      const page = await setupMasked({ blocks: [4, 2, 2, 2, 2], delimiters: ['-', '-', ' ', ':'], numericOnly: true }, '2026-08-04 09:30', 12, 12);
+
+      await page.keyboard.type('5');
+      await page.waitForChanges();
+
+      expect(await readInput(page)).toEqual({ value: '2026-08-04 09:30', caret: 12 });
+    });
+
     it('keeps the caret in place when the value the user typed comes back reformatted', async () => {
       // A controlled consumer normalising the value mid-typing (tk-datepicker turning
       // "09:30" into "09:30 AM") must not push the caret to the end of the field.
